@@ -4,7 +4,7 @@ using command `process_radtags` from [STACKS](https://catchenlab.life.illinois.e
 `process_radtags -1 ${file1} -2 ${file2} -b ${barcodes} -o demultiplexed --renz_1 ecoRI --renz_2 mspI -c –q`  
 and [cutadapt](https://github.com/marcelm/cutadapt)  
 `cutadapt --cores=$TORQUE_RESC_TOTAL_PROCS --cut 3 -U 5 --output "cutadapt/${fastq1}" --paired-output "cutadapt/${fastq2}" $fastq1 $fastq2`  
-
+ 
 ## 2. subsample to, e.g., 1,000,000 read pairs (script [`dDocentMETA_rawreadSubsampling.sh`](dDocentMETA_rawreadSubsampling.sh))  
 using [seqtk](https://github.com/lh3/seqtk) command  
 `seqtk sample -s100 ${file}.fq.gz ${subsamp} > ${subsamp}/${file}.fq`  
